@@ -47,8 +47,8 @@ namespace onePin {
   /// Silent terminal: satisfies is_change_source, useful for testing
   struct ChangeSourceTerm {
     static void begin() {}
-    static uint8_t read() { return 0; }
-    static bool changed() { return false; }
+    [[nodiscard]] static uint8_t read() { return 0; }
+    [[nodiscard]] static bool changed() { return false; }
   };
 
   static_assert(is_change_source<ChangeSourceTerm>::value,

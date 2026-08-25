@@ -37,10 +37,10 @@ namespace onePin {
     using Unit = U;
     using Type = U;
     static void begin()     {}
-    static Unit pin()       { return 0; }
-    static Unit port()      { return 0; }
+    [[nodiscard]] static Unit pin()       { return 0; }
+    [[nodiscard]] static Unit port()      { return 0; }
     static void port(Unit)  {}
-    static Unit ddr()       { return 0; }
+    [[nodiscard]] static Unit ddr()       { return 0; }
     static void dir(Unit)   {}
     static void act()       {}
   };
@@ -51,10 +51,10 @@ namespace onePin {
     using Unit = U;
     using Type = U;
     static void begin()     {}
-    static Unit pin()       { return 0; }
-    static Unit port()      { return 0; }
+    [[nodiscard]] static Unit pin()       { return 0; }
+    [[nodiscard]] static Unit port()      { return 0; }
     static void port(Unit)  {}
-    static Unit ddr()       { return 0; }
+    [[nodiscard]] static Unit ddr()       { return 0; }
     static void dir(Unit)   {}
     static void on()        {}
     static void off()       {}
@@ -67,10 +67,10 @@ namespace onePin {
     using Unit = U;
     using Type = U;
     static void begin()     {}
-    static Unit pin()       { return 0; }
-    static Unit port()      { return 0; }
+    [[nodiscard]] static Unit pin()       { return 0; }
+    [[nodiscard]] static Unit port()      { return 0; }
     static void port(Unit)  {}
-    static Unit ddr()       { return 0; }
+    [[nodiscard]] static Unit ddr()       { return 0; }
     static void dir(Unit)   {}
     static void dir_out()   {}
     static void dir_in()    {}
@@ -180,12 +180,12 @@ namespace onePin {
     static constexpr Unit maskOf =
       oneBit::extractMask<Unit>(typename PC::Types::Tail{});
 
-    static constexpr bool inBounds() {
+    [[nodiscard]] static constexpr bool inBounds() {
       return (((maskOf<PinChains> & Port::allowedMask) == maskOf<PinChains>) && ...);
     }
 
     template<Unit... Masks>
-    static constexpr bool checkOverlap() {
+    [[nodiscard]] static constexpr bool checkOverlap() {
       Unit acc = 0; bool ok = true;
       ((ok = ok && !(Masks & acc), acc |= Masks), ...);
       return ok;
@@ -345,10 +345,10 @@ namespace onePin {
       using Base = O;
       using Base::Base;
 
-      static Unit  pin()           { return VirtualPort::_pin;  }
-      static Unit  port()          { return VirtualPort::_port; }
+      [[nodiscard]] static Unit  pin()           { return VirtualPort::_pin;  }
+      [[nodiscard]] static Unit  port()          { return VirtualPort::_port; }
       static void  port(Unit v)    { VirtualPort::_port = v;    }
-      static Unit  ddr()           { return VirtualPort::_ddr;  }
+      [[nodiscard]] static Unit  ddr()           { return VirtualPort::_ddr;  }
       static void  dir_out(Unit m) { VirtualPort::_ddr |=  m;  }
       static void  dir_in (Unit m) { VirtualPort::_ddr &= ~m;  }
       static void  dir    (Unit m) { VirtualPort::_ddr  =  m;  }

@@ -14,7 +14,7 @@ namespace onePin {
       int _value = Lo;
       int _accel = 0;
 
-      int value() const { return _value; }
+      [[nodiscard]] int value() const { return _value; }
 
       int up() {
         (_accel >= 0) ? ++_accel : (_accel /= -2);

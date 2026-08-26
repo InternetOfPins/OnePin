@@ -22,7 +22,7 @@
 
 #pragma once
 #include <hapi/hapi.h>
-#include <OneBit.h>
+#include <oneBit/oneBit.h>
 
 namespace onePin {
   using namespace hapi;
@@ -374,7 +374,7 @@ namespace onePin {
 //
 //   #include <onePin/onePin.h>
 //   #include <chips/avr/avrPort.h>
-//   #include <OneBit.h>
+//   #include <oneBit/oneBit.h>
 //   using namespace onePin; using namespace hw::avr; using namespace oneBit;
 //
 //   using Led = APIOf<AvrOutPin, Mask<Pins<5>>, chip::PortB>;

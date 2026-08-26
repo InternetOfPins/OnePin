@@ -63,7 +63,7 @@ Idiomatic use is a single pin (`Pins<5>`); multi-bit masks (`Pins<4,5,6,7>`) wor
 ```cpp
 #include <onePin/onePin.h>
 #include <chips/avr/avrPort.h>
-#include <OneBit.h>
+#include <oneBit/oneBit.h>
 using namespace onePin;
 using namespace hw::avr;
 using namespace oneBit;
